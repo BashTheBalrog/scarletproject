@@ -35,6 +35,8 @@
       const R = (annualRate / 12) / 100;
       const emi = R === 0 ? P / N : (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
       document.getElementById("result").innerText = "Monthly EMI: ₹" + emi.toFixed(0);
+      document.getElementById("result").innerText += "\nTotal Amount Paid: ₹" + (emi * N).toFixed(0);
+      document.getElementById("result").innerText += "\nTotal Interest Paid: ₹" + ((emi * N) - P).toFixed(0);
     }
   </script>
 </body>
